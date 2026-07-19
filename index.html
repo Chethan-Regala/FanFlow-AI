@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0a12">
+  <meta name="description" content="FanFlow AI — Intelligent fan engagement and operations command platform for live sports events.">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="FanFlow AI">
+  <meta property="og:description" content="Intelligent fan engagement and operations command platform for live sports events.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="FanFlow AI">
+
+  <title>FanFlow AI</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Application Script -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <!-- Skip to Content — Accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════
+       ANIMATED BACKGROUND
+       ═══════════════════════════════════════ -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--1"></div>
+    <div class="ambient-orb ambient-orb--2"></div>
+    <div class="ambient-orb ambient-orb--3"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       APP SHELL
+       ═══════════════════════════════════════ -->
+  <div id="app-shell" class="app-shell">
+
+    <!-- ─── HEADER ─── -->
+    <header class="app-header" role="banner">
+      <div class="header-inner">
+
+        <!-- Branding -->
+        <div class="app-brand">
+          <div class="app-logo" aria-hidden="true">
+            <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FanFlow AI logo">
+              <defs>
+                <linearGradient id="logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6366f1"/>
+                  <stop offset="100%" stop-color="#a78bfa"/>
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+              <path d="M12 28V14l8 7-8 7zm8-7l8-7v14l-8-7z" fill="rgba(255,255,255,0.95)"/>
+            </svg>
+          </div>
+          <div class="app-title-group">
+            <h1 class="app-title">FanFlow <span class="title-accent">AI</span></h1>
+            <p class="app-subtitle">Intelligent Fan Engagement Platform</p>
+          </div>
+        </div>
+
+        <!-- Header Badges -->
+        <div class="header-badges" aria-label="System status badges">
+          <span id="demo-badge" class="demo-badge" aria-label="Demo mode active">
+            <span class="demo-badge__dot" aria-hidden="true"></span>
+            <span class="demo-badge__text">Demo Mode</span>
+          </span>
+          <span class="pill pill--gemini" aria-label="Powered by Gemini">
+            <svg class="pill-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true">
+              <path d="M8 0C8 4.418 4.418 8 0 8c4.418 0 8 3.582 8 8 0-4.418 3.582-8 8-8-4.418 0-8-3.582-8-8z" fill="url(#gemini-grad)"/>
+              <defs><linearGradient id="gemini-grad" x1="0" y1="0" x2="16" y2="16"><stop stop-color="#4285F4"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs>
+            </svg>
+            <span>Gemini Powered</span>
+          </span>
+          <span class="pill pill--live" aria-label="Live match in progress">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Live Match</span>
+          </span>
+        </div>
+
+        <!-- Navigation: Mode Switch -->
+        <nav class="app-nav" role="navigation" aria-label="Primary navigation">
+          <div class="mode-toggle" role="tablist" aria-label="Application mode">
+            <button
+              id="mode-fan"
+              class="mode-btn mode-btn--active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="fan-view"
+              data-mode="fan"
+            >
+              <svg class="mode-icon" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M10 2a6 6 0 00-6 6c0 2.22 1.21 4.16 3 5.19V15a1 1 0 001 1h4a1 1 0 001-1v-1.81c1.79-1.03 3-2.97 3-5.19a6 6 0 00-6-6zm-1 15h2v1h-2v-1z"/>
+              </svg>
+              <span>Fan Assistant</span>
+            </button>
+            <button
+              id="mode-ops"
+              class="mode-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="ops-view"
+              data-mode="ops"
+            >
+              <svg class="mode-icon" viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M3 3h14a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V4a1 1 0 011-1zm1 3v9h12V6H4zm2 2h3v2H6V8zm5 0h3v2h-3V8zm-5 4h8v1H6v-1z"/>
+              </svg>
+              <span>Ops Command</span>
+            </button>
+            <div class="mode-indicator" aria-hidden="true"></div>
+          </div>
+        </nav>
+
+        <!-- Status Indicator -->
+        <div class="status-group" aria-live="polite">
+          <div class="status-indicator" id="status-indicator">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-label">Ready</span>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main id="main-content" class="app-main" role="main">
+
+      <!-- ═══════════════════════════════════
+           FAN ASSISTANT VIEW
+           ═══════════════════════════════════ -->
+      <section
+        id="fan-view"
+        class="view view--active"
+        role="tabpanel"
+        aria-labelledby="mode-fan"
+        aria-label="Fan Assistant view"
+      >
+        <div class="view-container">
+
+          <!-- ─── HERO SECTION ─── -->
+          <section class="hero" aria-label="Match information">
+            <div class="hero-content">
+              <div class="hero-info">
+                <div class="hero-event-badge">
+                  <svg class="hero-trophy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M6 9H3.5a1.5 1.5 0 01-.09-3H6m12 3h2.5a1.5 1.5 0 00.09-3H18M8 21h8m-4-4v4m-4-8a7 7 0 0014 0V4H4v9z" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>FIFA World Cup 2026 Final</span>
+                  <span class="hero-live-pulse" aria-hidden="true"></span>
+                </div>
+                <h2 class="hero-title">
+                  <span class="hero-team">Spain</span>
+                  <span class="hero-vs">vs</span>
+                  <span class="hero-team">Argentina</span>
+                </h2>
+                <div class="hero-details">
+                  <div class="hero-detail">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5.05 4.05a7 7 0 119.9 9.9 7 7 0 01-9.9-9.9zM10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.5 2.5a1 1 0 101.414-1.414L11 9.586V6z"/></svg>
+                    <span>Today &middot; 20:00 EST</span>
+                  </div>
+                  <div class="hero-detail">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                    <span id="hero-stadium">MetLife Stadium, NJ</span>
+                  </div>
+                  <div class="hero-detail">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>
+                    <span>Capacity 82,500</span>
+                  </div>
+                </div>
+                <div class="hero-badges">
+                  <span class="pill pill--accent" aria-label="Countdown to match">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 3.5a.5.5 0 00-1 0V8a.5.5 0 00.252.434l3 1.75a.5.5 0 00.496-.868L8 7.71V3.5zM8 16A8 8 0 108 0a8 8 0 000 16zm0-1A7 7 0 118 1a7 7 0 010 14z"/></svg>
+                    <span class="mono" id="hero-countdown">03 : 24 : 17</span>
+                  </span>
+                  <span class="pill pill--weather" aria-label="Weather forecast">
+                    <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+                    <span id="hero-weather">24°C &middot; Clear</span>
+                  </span>
+                  <span class="pill pill--gemini-sm" aria-label="Gemini AI connected">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" aria-hidden="true"><path d="M8 0C8 4.418 4.418 8 0 8c4.418 0 8 3.582 8 8 0-4.418 3.582-8 8-8-4.418 0-8-3.582-8-8z" fill="url(#g2)"/><defs><linearGradient id="g2" x1="0" y1="0" x2="16" y2="16"><stop stop-color="#4285F4"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+                    <span id="hero-gemini-status">Gemini Connected</span>
+                  </span>
+                  <span class="pill pill--clock" aria-label="Current local time">
+                    <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.5 3.5a.5.5 0 00-1 0V8c0 .133.053.26.146.354l2 2a.5.5 0 10.708-.708L8.5 7.793V4.5z"/></svg>
+                    <span class="mono" id="hero-live-clock">--:--</span>
+                  </span>
+                </div>
+              </div>
+              <!-- Mini Stadium SVG Illustration -->
+              <div class="hero-visual" aria-hidden="true">
+                <svg class="stadium-svg" viewBox="0 0 280 180" width="280" height="180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="field-grad" x1="40" y1="80" x2="240" y2="160"><stop stop-color="#166534" stop-opacity="0.6"/><stop offset="1" stop-color="#15803d" stop-opacity="0.3"/></linearGradient>
+                    <linearGradient id="struct-grad" x1="20" y1="60" x2="260" y2="140"><stop stop-color="rgba(255,255,255,0.12)"/><stop offset="1" stop-color="rgba(255,255,255,0.04)"/></linearGradient>
+                    <linearGradient id="light-grad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbbf24" stop-opacity="0.8"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient>
+                  </defs>
+                  <!-- Stadium structure -->
+                  <ellipse cx="140" cy="120" rx="120" ry="45" fill="url(#struct-grad)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                  <ellipse cx="140" cy="110" rx="120" ry="45" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                  <ellipse cx="140" cy="100" rx="118" ry="42" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                  <!-- Field -->
+                  <ellipse cx="140" cy="125" rx="85" ry="28" fill="url(#field-grad)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+                  <!-- Field lines -->
+                  <line x1="140" y1="97" x2="140" y2="153" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+                  <ellipse cx="140" cy="125" rx="12" ry="4" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+                  <!-- Floodlights -->
+                  <line x1="45" y1="75" x2="45" y2="45" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="45" cy="43" r="3" fill="#fbbf24" opacity="0.7"/>
+                  <line x1="235" y1="75" x2="235" y2="45" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="235" cy="43" r="3" fill="#fbbf24" opacity="0.7"/>
+                  <line x1="75" y1="85" x2="68" y2="55" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="68" cy="53" r="2.5" fill="#fbbf24" opacity="0.5"/>
+                  <line x1="205" y1="85" x2="212" y2="55" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-linecap="round"/>
+                  <circle cx="212" cy="53" r="2.5" fill="#fbbf24" opacity="0.5"/>
+                  <!-- Light beams -->
+                  <path d="M45 45 L30 100 L60 100 Z" fill="url(#light-grad)" opacity="0.06"/>
+                  <path d="M235 45 L220 100 L250 100 Z" fill="url(#light-grad)" opacity="0.06"/>
+                  <!-- Crowd dots -->
+                  <g opacity="0.3">
+                    <circle cx="80" cy="95" r="1" fill="#818cf8"/><circle cx="90" cy="92" r="1" fill="#a78bfa"/><circle cx="100" cy="90" r="1" fill="#818cf8"/><circle cx="110" cy="89" r="1" fill="#c4b5fd"/>
+                    <circle cx="120" cy="88" r="1" fill="#818cf8"/><circle cx="130" cy="88" r="1" fill="#a78bfa"/><circle cx="150" cy="88" r="1" fill="#818cf8"/><circle cx="160" cy="89" r="1" fill="#c4b5fd"/>
+                    <circle cx="170" cy="90" r="1" fill="#a78bfa"/><circle cx="180" cy="92" r="1" fill="#818cf8"/><circle cx="190" cy="94" r="1" fill="#c4b5fd"/><circle cx="200" cy="97" r="1" fill="#818cf8"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── WELCOME CARDS ─── -->
+          <section class="status-ribbon" aria-label="Live event status">
+            <div class="status-ribbon__item" data-status-key="ai">
+              <span class="status-ribbon__label">AI Status</span>
+              <span class="status-ribbon__value" id="ribbon-ai">Gemini connected</span>
+            </div>
+            <div class="status-ribbon__item" data-status-key="crowd">
+              <span class="status-ribbon__label">Crowd Status</span>
+              <span class="status-ribbon__value" id="ribbon-crowd">Balanced flow</span>
+            </div>
+            <div class="status-ribbon__item" data-status-key="transport">
+              <span class="status-ribbon__label">Transport</span>
+              <span class="status-ribbon__value" id="ribbon-transport">Shuttles every 8 min</span>
+            </div>
+            <div class="status-ribbon__item" data-status-key="weather">
+              <span class="status-ribbon__label">Weather</span>
+              <span class="status-ribbon__value" id="ribbon-weather">Clear 24°C</span>
+            </div>
+            <div class="status-ribbon__item" data-status-key="sustainability">
+              <span class="status-ribbon__label">Sustainability</span>
+              <span class="status-ribbon__value" id="ribbon-sustainability">89% recycling</span>
+            </div>
+          </section>
+
+          <section class="welcome-grid" aria-label="Fan services">
+            <h3 class="section-label">How can I help you today?</h3>
+            <div class="grid grid-cols-3">
+
+              <article class="feature-card" tabindex="0" aria-label="Wayfinding assistance">
+                <div class="feature-card__icon feature-card__icon--blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h4 class="feature-card__title">Wayfinding</h4>
+                <p class="feature-card__desc">Navigate the stadium with AI-powered indoor positioning and real-time guidance.</p>
+              </article>
+
+              <article class="feature-card" tabindex="0" aria-label="Accessibility services">
+                <div class="feature-card__icon feature-card__icon--green" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="4" r="2"/><path d="M7 8h10M12 8v4m0 0l-3 8m3-8l3 8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h4 class="feature-card__title">Accessibility</h4>
+                <p class="feature-card__desc">Inclusive services, accessible routes, and assistive resources for all guests.</p>
+              </article>
+
+              <article class="feature-card" tabindex="0" aria-label="Transportation information">
+                <div class="feature-card__icon feature-card__icon--amber" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21h8m-4-4v4M5 17h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="14" r="1" fill="currentColor"/><circle cx="16" cy="14" r="1" fill="currentColor"/><path d="M3 10h18" stroke-linecap="round"/></svg>
+                </div>
+                <h4 class="feature-card__title">Transportation</h4>
+                <p class="feature-card__desc">Real-time transit updates, shuttle schedules, and smart parking availability.</p>
+              </article>
+
+              <article class="feature-card" tabindex="0" aria-label="Sustainability initiatives">
+                <div class="feature-card__icon feature-card__icon--emerald" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c-4-3-8-6-8-11a8 8 0 0116 0c0 5-4 8-8 11z" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 14s1.5-2 4-2 4 2 4 2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12V8" stroke-linecap="round"/></svg>
+                </div>
+                <h4 class="feature-card__title">Sustainability</h4>
+                <p class="feature-card__desc">Eco-friendly stadium initiatives, recycling stations, and water refill points.</p>
+              </article>
+
+              <article class="feature-card" tabindex="0" aria-label="Voice assistant">
+                <div class="feature-card__icon feature-card__icon--violet" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4m-4 0h8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h4 class="feature-card__title">Voice Assistant</h4>
+                <p class="feature-card__desc">Hands-free interaction with natural language voice commands in any language.</p>
+              </article>
+
+              <article class="feature-card" tabindex="0" aria-label="Multilingual AI support">
+                <div class="feature-card__icon feature-card__icon--rose" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <h4 class="feature-card__title">Multilingual AI</h4>
+                <p class="feature-card__desc">Real-time translation and support in 40+ languages powered by Gemini.</p>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- ─── QUICK ACTIONS ─── -->
+          <section class="quick-actions" aria-label="Quick actions">
+            <h3 class="section-label">Quick Actions</h3>
+            <div class="chips-row" role="list">
+              <button class="chip" role="listitem" aria-label="Find My Gate">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+                <span>Find My Gate</span>
+              </button>
+              <button class="chip" role="listitem" aria-label="Nearest Restroom">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                <span>Nearest Restroom</span>
+              </button>
+              <button class="chip" role="listitem" aria-label="Wheelchair Access">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM7.5 8a.5.5 0 000 1H9v3.5a.5.5 0 00.146.354l2 2a.5.5 0 10.708-.708L10 12.293V8.5A.5.5 0 009.5 8H7.5z"/><path d="M6.5 12a3.5 3.5 0 107 0h-1a2.5 2.5 0 11-5 0h-1z"/></svg>
+                <span>Wheelchair Access</span>
+              </button>
+              <button class="chip" role="listitem" aria-label="Transit Info">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 3a3 3 0 00-3 3v7a3 3 0 003 3h1l-1 2h1l1-2h2l1 2h1l-1-2h1a3 3 0 003-3V6a3 3 0 00-3-3H7zm0 2h6a1 1 0 011 1v3H6V6a1 1 0 011-1zm-.5 7a1 1 0 100 2 1 1 0 000-2zm7 0a1 1 0 100 2 1 1 0 000-2z"/></svg>
+                <span>Transit</span>
+              </button>
+              <button class="chip" role="listitem" aria-label="Water Refill Stations">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M10 2s-6 6.5-6 10a6 6 0 1012 0c0-3.5-6-10-6-10z"/></svg>
+                <span>Water Refill</span>
+              </button>
+              <button class="chip" role="listitem" aria-label="Match Information">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+                <span>Match Info</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ─── LANGUAGE CHIPS ─── -->
+          <section class="language-section" aria-label="Language selection">
+            <h3 class="section-label">Language Override</h3>
+            <div class="chips-row" role="list">
+              <button class="chip chip--lang chip--lang-active" role="listitem" data-lang="auto" aria-label="Auto detect language">Auto</button>
+              <button class="chip chip--lang" role="listitem" data-lang="en" aria-label="English">English</button>
+              <button class="chip chip--lang" role="listitem" data-lang="es" aria-label="Spanish">Español</button>
+              <button class="chip chip--lang" role="listitem" data-lang="pt" aria-label="Portuguese">Português</button>
+              <button class="chip chip--lang" role="listitem" data-lang="hi" aria-label="Hindi">हिन्दी</button>
+              <button class="chip chip--lang" role="listitem" data-lang="fr" aria-label="French">Français</button>
+              <button class="chip chip--lang" role="listitem" data-lang="ar" aria-label="Arabic">العربية</button>
+            </div>
+          </section>
+
+          <!-- ─── CHAT PANEL ─── -->
+          <div id="chat-panel" class="panel chat-panel" aria-label="Chat panel">
+            <div class="panel-surface">
+              <div class="chat-messages" role="log" aria-label="Chat conversation" aria-live="polite"></div>
+              <div id="chat-announce" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+            </div>
+          </div>
+          <!-- Chat input area -->
+          <div class="input-area" id="chat-input-area">
+            <div class="input-area__gemini-icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M8 0C8 4.418 4.418 8 0 8c4.418 0 8 3.582 8 8 0-4.418 3.582-8 8-8-4.418 0-8-3.582-8-8z" fill="url(#g3)"/><defs><linearGradient id="g3" x1="0" y1="0" x2="16" y2="16"><stop stop-color="#4285F4"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+            </div>
+            <label for="chat-input" class="sr-only">Type your message</label>
+            <input
+              type="text"
+              id="chat-input"
+              class="input-field"
+              placeholder="Ask Gemini about the event…"
+              autocomplete="off"
+              aria-label="Chat message input"
+            >
+            <button
+              id="voice-btn"
+              class="btn btn--icon btn--secondary"
+              aria-label="Voice input"
+              type="button"
+              title="Voice input"
+            >
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M10 2a3 3 0 00-3 3v5a3 3 0 106 0V5a3 3 0 00-3-3z"/>
+                <path d="M5 10a5 5 0 0010 0h-1.5a3.5 3.5 0 11-7 0H5z"/>
+                <path d="M9.5 15.5v2h1v-2h-1z"/>
+              </svg>
+            </button>
+            <button
+              id="mute-btn"
+              class="btn btn--icon btn--secondary"
+              aria-label="Mute speech output"
+              type="button"
+              title="Toggle speech"
+            >
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217z"/>
+                <path d="M14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z"/>
+              </svg>
+            </button>
+            <button
+              id="chat-send-btn"
+              class="btn btn--primary btn--icon"
+              aria-label="Send message"
+            >
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M2.94 5.34l14.12 4.07a.6.6 0 010 1.14L2.94 14.66a.6.6 0 01-.82-.68l1.3-4.02-1.3-4.02a.6.6 0 01.82-.6z"/>
+              </svg>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════
+           OPS COMMAND VIEW
+           ═══════════════════════════════════ -->
+      <section
+        id="ops-view"
+        class="view"
+        role="tabpanel"
+        aria-labelledby="mode-ops"
+        aria-label="Ops Command view"
+        hidden
+      >
+        <div class="view-container">
+          <div class="view-header">
+            <h2 class="view-title">Ops Command</h2>
+            <p class="view-description">Real-time operations intelligence and event management.</p>
+          </div>
+
+          <!-- ─── LIVE KPI METRICS ─── -->
+          <section class="kpi-section" aria-label="Key performance indicators">
+            <h3 class="section-label">Live Metrics</h3>
+            <div class="grid grid-cols-3">
+              <div class="kpi-card" aria-label="Attendance metric">
+                <div class="kpi-card__icon kpi-card__icon--blue" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/></svg>
+                </div>
+                <div class="kpi-card__content">
+                  <span class="kpi-card__value mono">78,342</span>
+                  <span class="kpi-card__label">Attendance</span>
+                </div>
+                <span class="kpi-card__trend kpi-card__trend--up" aria-label="Trending up">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                  <span>94.9%</span>
+                </span>
+              </div>
+              <div class="kpi-card" aria-label="Crowd flow metric">
+                <div class="kpi-card__icon kpi-card__icon--emerald" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                </div>
+                <div class="kpi-card__content">
+                  <span class="kpi-card__value mono">2,847</span>
+                  <span class="kpi-card__label">Crowd Flow/min</span>
+                </div>
+                <span class="kpi-card__trend kpi-card__trend--neutral" aria-label="Stable">
+                  <span>Optimal</span>
+                </span>
+              </div>
+              <div class="kpi-card" aria-label="Transport metric">
+                <div class="kpi-card__icon kpi-card__icon--amber" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d="M7 3a3 3 0 00-3 3v7a3 3 0 003 3h1l-1 2h1l1-2h2l1 2h1l-1-2h1a3 3 0 003-3V6a3 3 0 00-3-3H7zm0 2h6a1 1 0 011 1v3H6V6a1 1 0 011-1zm-.5 7a1 1 0 100 2 1 1 0 000-2zm7 0a1 1 0 100 2 1 1 0 000-2z"/></svg>
+                </div>
+                <div class="kpi-card__content">
+                  <span class="kpi-card__value mono">12</span>
+                  <span class="kpi-card__label">Active Shuttles</span>
+                </div>
+                <span class="kpi-card__trend kpi-card__trend--up" aria-label="Trending up">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                  <span>+3</span>
+                </span>
+              </div>
+              <div class="kpi-card" aria-label="Accessibility requests metric">
+                <div class="kpi-card__icon kpi-card__icon--violet" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d="M10 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM7.5 8a.5.5 0 000 1H9v3.5a.5.5 0 00.146.354l2 2a.5.5 0 10.708-.708L10 12.293V8.5A.5.5 0 009.5 8H7.5z"/><path d="M6.5 12a3.5 3.5 0 107 0h-1a2.5 2.5 0 11-5 0h-1z"/></svg>
+                </div>
+                <div class="kpi-card__content">
+                  <span class="kpi-card__value mono">156</span>
+                  <span class="kpi-card__label">Accessibility Req</span>
+                </div>
+                <span class="kpi-card__trend kpi-card__trend--neutral" aria-label="All fulfilled">
+                  <span>Fulfilled</span>
+                </span>
+              </div>
+              <div class="kpi-card" aria-label="Recycling metric">
+                <div class="kpi-card__icon kpi-card__icon--emerald" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+                </div>
+                <div class="kpi-card__content">
+                  <span class="kpi-card__value mono">89%</span>
+                  <span class="kpi-card__label">Recycling Rate</span>
+                </div>
+                <span class="kpi-card__trend kpi-card__trend--up" aria-label="Trending up">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                  <span>+4%</span>
+                </span>
+              </div>
+              <div class="kpi-card" aria-label="Water refills metric">
+                <div class="kpi-card__icon kpi-card__icon--blue" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor"><path d="M10 2s-6 6.5-6 10a6 6 0 1012 0c0-3.5-6-10-6-10z"/></svg>
+                </div>
+                <div class="kpi-card__content">
+                  <span class="kpi-card__value mono">14,208</span>
+                  <span class="kpi-card__label">Water Refills</span>
+                </div>
+                <span class="kpi-card__trend kpi-card__trend--up" aria-label="Trending up">
+                  <svg viewBox="0 0 12 12" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                  <span>+12%</span>
+                </span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── GATE STATUS ─── -->
+          <section class="gate-section" aria-label="Gate status monitoring">
+            <h3 class="section-label">Gate Status</h3>
+            <div class="grid grid-cols-3">
+
+              <article class="gate-card" aria-label="Gate A status">
+                <div class="gate-card__header">
+                  <h4 class="gate-card__name">Gate A</h4>
+                  <span class="status-pill status-pill--normal">Normal</span>
+                </div>
+                <div class="gate-card__metric">
+                  <span class="gate-card__pct mono">67%</span>
+                  <div class="gate-card__bar" aria-label="67% capacity"><div class="gate-card__fill" style="width:67%"></div></div>
+                </div>
+                <div class="gate-card__footer">
+                  <span class="gate-card__trend">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                    Increasing
+                  </span>
+                  <svg class="gate-card__spark" viewBox="0 0 60 24" width="60" height="24" fill="none" aria-hidden="true"><polyline points="0,18 10,14 20,16 30,10 40,12 50,6 60,8" stroke="rgba(99,102,241,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </article>
+
+              <article class="gate-card" aria-label="Gate B status">
+                <div class="gate-card__header">
+                  <h4 class="gate-card__name">Gate B</h4>
+                  <span class="status-pill status-pill--warning">Busy</span>
+                </div>
+                <div class="gate-card__metric">
+                  <span class="gate-card__pct mono">84%</span>
+                  <div class="gate-card__bar" aria-label="84% capacity"><div class="gate-card__fill gate-card__fill--warning" style="width:84%"></div></div>
+                </div>
+                <div class="gate-card__footer">
+                  <span class="gate-card__trend gate-card__trend--warning">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                    Peak
+                  </span>
+                  <svg class="gate-card__spark" viewBox="0 0 60 24" width="60" height="24" fill="none" aria-hidden="true"><polyline points="0,16 10,12 20,8 30,6 40,4 50,6 60,5" stroke="rgba(251,191,36,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </article>
+
+              <article class="gate-card" aria-label="Gate C status">
+                <div class="gate-card__header">
+                  <h4 class="gate-card__name">Gate C</h4>
+                  <span class="status-pill status-pill--normal">Normal</span>
+                </div>
+                <div class="gate-card__metric">
+                  <span class="gate-card__pct mono">52%</span>
+                  <div class="gate-card__bar" aria-label="52% capacity"><div class="gate-card__fill" style="width:52%"></div></div>
+                </div>
+                <div class="gate-card__footer">
+                  <span class="gate-card__trend">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M9 3L6 6 3 3"/></svg>
+                    Decreasing
+                  </span>
+                  <svg class="gate-card__spark" viewBox="0 0 60 24" width="60" height="24" fill="none" aria-hidden="true"><polyline points="0,6 10,8 20,10 30,12 40,14 50,16 60,15" stroke="rgba(99,102,241,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </article>
+
+              <article class="gate-card" aria-label="Gate D status">
+                <div class="gate-card__header">
+                  <h4 class="gate-card__name">Gate D</h4>
+                  <span class="status-pill status-pill--critical">Critical</span>
+                </div>
+                <div class="gate-card__metric">
+                  <span class="gate-card__pct mono">93%</span>
+                  <div class="gate-card__bar" aria-label="93% capacity"><div class="gate-card__fill gate-card__fill--critical" style="width:93%"></div></div>
+                </div>
+                <div class="gate-card__footer">
+                  <span class="gate-card__trend gate-card__trend--critical">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                    Alert
+                  </span>
+                  <svg class="gate-card__spark" viewBox="0 0 60 24" width="60" height="24" fill="none" aria-hidden="true"><polyline points="0,20 10,16 20,12 30,8 40,5 50,3 60,4" stroke="rgba(248,113,113,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </article>
+
+              <article class="gate-card" aria-label="Gate E status">
+                <div class="gate-card__header">
+                  <h4 class="gate-card__name">Gate E</h4>
+                  <span class="status-pill status-pill--normal">Normal</span>
+                </div>
+                <div class="gate-card__metric">
+                  <span class="gate-card__pct mono">45%</span>
+                  <div class="gate-card__bar" aria-label="45% capacity"><div class="gate-card__fill" style="width:45%"></div></div>
+                </div>
+                <div class="gate-card__footer">
+                  <span class="gate-card__trend">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M2 6h8"/></svg>
+                    Stable
+                  </span>
+                  <svg class="gate-card__spark" viewBox="0 0 60 24" width="60" height="24" fill="none" aria-hidden="true"><polyline points="0,12 10,12 20,11 30,13 40,12 50,11 60,12" stroke="rgba(99,102,241,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </article>
+
+              <article class="gate-card" aria-label="Gate F status">
+                <div class="gate-card__header">
+                  <h4 class="gate-card__name">Gate F</h4>
+                  <span class="status-pill status-pill--normal">Normal</span>
+                </div>
+                <div class="gate-card__metric">
+                  <span class="gate-card__pct mono">71%</span>
+                  <div class="gate-card__bar" aria-label="71% capacity"><div class="gate-card__fill" style="width:71%"></div></div>
+                </div>
+                <div class="gate-card__footer">
+                  <span class="gate-card__trend">
+                    <svg viewBox="0 0 12 12" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M3 9l3-3 3 3"/></svg>
+                    Increasing
+                  </span>
+                  <svg class="gate-card__spark" viewBox="0 0 60 24" width="60" height="24" fill="none" aria-hidden="true"><polyline points="0,18 10,16 20,14 30,11 40,10 50,8 60,9" stroke="rgba(99,102,241,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+              </article>
+
+            </div>
+          </section>
+
+          <!-- ─── AI INSIGHTS ─── -->
+          <section class="insights-section" aria-label="AI-powered operational insights">
+            <div class="insights-header">
+              <div class="insights-title-group">
+                <svg class="insights-ai-icon" viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M10 0C10 5.523 5.523 10 0 10c5.523 0 10 4.477 10 10 0-5.523 4.477-10 10-10-5.523 0-10-4.477-10-10z" fill="url(#gi)"/><defs><linearGradient id="gi" x1="0" y1="0" x2="20" y2="20"><stop stop-color="#4285F4"/><stop offset=".5" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs></svg>
+                <h3 class="section-label" style="margin-bottom:0">Gemini Operational Insights</h3>
+              </div>
+              <div class="insights-actions">
+                <button id="analyze-btn" class="btn btn--primary btn--sm" type="button" aria-label="Analyze current stadium state">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M10.78 9.72a4.5 4.5 0 10-.7.7l2.6 2.6a.5.5 0 00.7-.7l-2.6-2.6zM7 10.5a3.5 3.5 0 110-7 3.5 3.5 0 010 7z"/></svg>
+                  Analyze Current State
+                </button>
+                <span class="pill pill--gemini-sm" aria-label="AI-powered"><span>AI-Powered</span></span>
+              </div>
+            </div>
+            <div class="insights-grid" id="insights-grid">
+              <!-- Loading skeletons -->
+              <div class="insight-skeleton" id="skel-risk" aria-label="Loading AI insight">
+                <div class="skeleton-icon"><div class="shimmer"></div></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-line skeleton-line--title"><div class="shimmer"></div></div>
+                  <div class="skeleton-line skeleton-line--text"><div class="shimmer"></div></div>
+                  <div class="skeleton-line skeleton-line--short"><div class="shimmer"></div></div>
+                </div>
+              </div>
+              <div class="insight-skeleton" id="skel-actions" aria-label="Loading AI insight">
+                <div class="skeleton-icon"><div class="shimmer"></div></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-line skeleton-line--title"><div class="shimmer"></div></div>
+                  <div class="skeleton-line skeleton-line--text"><div class="shimmer"></div></div>
+                  <div class="skeleton-line skeleton-line--short"><div class="shimmer"></div></div>
+                </div>
+              </div>
+              <div class="insight-skeleton" id="skel-sustain" aria-label="Loading AI insight">
+                <div class="skeleton-icon"><div class="shimmer"></div></div>
+                <div class="skeleton-lines">
+                  <div class="skeleton-line skeleton-line--title"><div class="shimmer"></div></div>
+                  <div class="skeleton-line skeleton-line--text"><div class="shimmer"></div></div>
+                  <div class="skeleton-line skeleton-line--short"><div class="shimmer"></div></div>
+                </div>
+              </div>
+              <!-- Result cards (hidden initially) -->
+              <div class="ops-card" id="ops-risk" hidden>
+                <div class="ops-card__header">
+                  <span class="ops-badge" id="risk-badge">Low</span>
+                  <h4 class="ops-card__title">Overall Risk Assessment</h4>
+                </div>
+                <div class="ops-card__body" id="risk-body"></div>
+                <div class="ops-card__footer">
+                  <span class="ops-confidence">AI confidence: <span id="risk-conf">medium</span></span>
+                </div>
+              </div>
+              <div class="ops-card" id="ops-actions" hidden>
+                <h4 class="ops-card__title">Priority Actions</h4>
+                <div class="ops-actions-list" id="actions-list"></div>
+              </div>
+              <div class="ops-card" id="ops-sustain" hidden>
+                <h4 class="ops-card__title">Sustainability Insight</h4>
+                <p class="ops-card__body" id="sustain-body"></p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── INCIDENT REPORT ─── -->
+          <section class="incident-section" aria-label="Incident report">
+            <h3 class="section-label">Incident Report</h3>
+            <div class="incident-form">
+              <label for="incident-input" class="sr-only">Describe the incident</label>
+              <textarea
+                id="incident-input"
+                class="incident-input"
+                placeholder="Describe the incident at the stadium…"
+                rows="3"
+                aria-label="Describe the incident"
+              ></textarea>
+              <div class="incident-actions">
+                <button id="incident-btn" class="btn btn--primary btn--sm" type="button" aria-label="Analyze incident">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 1a.5.5 0 01.5.5v6h6a.5.5 0 010 1h-6v6a.5.5 0 01-1 0v-6h-6a.5.5 0 010-1h6v-6A.5.5 0 018 1z"/></svg>
+                  Analyze Incident
+                </button>
+              </div>
+            </div>
+            <div class="incident-result" id="incident-result" hidden>
+              <div class="ops-card">
+                <div class="ops-card__header">
+                  <span class="ops-badge" id="incident-severity">Low</span>
+                  <h4 class="ops-card__title">Incident: <span id="incident-type"></span></h4>
+                </div>
+                <div class="ops-card__section">
+                  <h5 class="ops-card__subtitle">Immediate Actions</h5>
+                  <ul id="incident-actions-list"></ul>
+                </div>
+                <div class="ops-card__section">
+                  <h5 class="ops-card__subtitle">Communication</h5>
+                  <p id="incident-communication"></p>
+                </div>
+                <div class="ops-card__section">
+                  <h5 class="ops-card__subtitle">Monitoring</h5>
+                  <p id="incident-monitoring"></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ─── COMMAND PANEL ─── -->
+          <div id="command-panel" class="panel command-panel" aria-label="Command panel">
+            <div class="panel-surface">
+              <div class="ops-events" id="ops-events">
+                <h4 class="ops-card__title" style="margin-bottom:var(--space-3)">Live Event Log</h4>
+                <div class="ops-event-list" id="event-log" role="log" aria-live="polite" aria-label="Live operational events"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ─── SUSTAINABILITY STRIP ─── -->
+    <section class="sustainability-strip" aria-label="Sustainability metrics">
+      <div class="sustainability-inner">
+        <div class="sustainability-item" aria-label="Plastic bottles recycled">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" class="sustainability-icon" aria-hidden="true"><path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd"/></svg>
+          <div class="sustainability-data">
+            <span class="sustainability-value mono">24,847</span>
+            <span class="sustainability-label">Bottles Recycled</span>
+          </div>
+        </div>
+        <div class="sustainability-divider" aria-hidden="true"></div>
+        <div class="sustainability-item" aria-label="Water refills today">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" class="sustainability-icon" aria-hidden="true"><path d="M10 2s-6 6.5-6 10a6 6 0 1012 0c0-3.5-6-10-6-10z"/></svg>
+          <div class="sustainability-data">
+            <span class="sustainability-value mono">14,208</span>
+            <span class="sustainability-label">Water Refills</span>
+          </div>
+        </div>
+        <div class="sustainability-divider" aria-hidden="true"></div>
+        <div class="sustainability-item" aria-label="Estimated CO2 saved">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" class="sustainability-icon" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1011 0 5.5 5.5 0 00-11 0zM10 3a7 7 0 100 14 7 7 0 000-14zm-1 3.5a1 1 0 112 0v3.086l1.707 1.707a1 1 0 01-1.414 1.414l-2-2A1 1 0 019 10V6.5z"/></svg>
+          <div class="sustainability-data">
+            <span class="sustainability-value mono">3.2 tons</span>
+              <span class="sustainability-label">CO₂ Saved</span>
+            </div>
+          </div>
+          <div class="sustainability-divider" aria-hidden="true"></div>
+          <div class="sustainability-item sustainability-item--wide" aria-label="AI sustainability recommendation" id="sustain-ai-wrap">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" class="sustainability-icon" aria-hidden="true"><path d="M10 0C10 5.523 5.523 10 0 10c5.523 0 10 4.477 10 10 0-5.523 4.477-10 10-10-5.523 0-10-4.477-10-10z" fill="url(#sgi)"/><defs><linearGradient id="sgi" x1="0" y1="0" x2="20" y2="20"><stop stop-color="#34d399"/><stop offset="1" stop-color="#10b981"/></linearGradient></defs></svg>
+            <div class="sustainability-data">
+              <span class="sustainability-value mono" id="sustain-summary">Loading AI insight…</span>
+              <span class="sustainability-label">AI Recommendation</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer class="app-footer" role="contentinfo">
+      <div class="footer-inner">
+        <p class="footer-text">&copy; 2026 FanFlow AI &mdash; Built for the future of fan experiences.</p>
+        <p class="footer-meta">
+          <span class="footer-version">v0.1.0</span>
+          <span class="footer-separator" aria-hidden="true">&middot;</span>
+          <span class="footer-badge">Hackathon Edition</span>
+        </p>
+      </div>
+    </footer>
+
+  </div><!-- /#app-shell -->
+
+</body>
+</html>
